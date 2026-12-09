@@ -394,12 +394,12 @@ input:focus {
 .stats {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 10px;
-  margin-bottom: 18px;
+  gap: 8px;
+  margin-bottom: 12px;
 }
 
 .stats div {
-  padding: 14px 10px;
+  padding: 12px 8px;
   border-radius: 16px;
   background: rgba(255, 255, 255, 0.04);
   border: 1px solid rgba(255, 255, 255, 0.07);
@@ -408,14 +408,63 @@ input:focus {
 
 .stats b {
   display: block;
-  font-size: 22px;
+  font-size: 20px;
   color: var(--acc);
   margin-bottom: 2px;
 }
 
 .stats span {
-  font-size: 12px;
+  font-size: 11.5px;
   color: var(--muted);
+}
+
+.rev-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 16px;
+  border-radius: 14px;
+  background: rgba(229, 169, 103, 0.09);
+  border: 1px solid rgba(229, 169, 103, 0.2);
+  margin-bottom: 14px;
+  font-size: 14px;
+}
+
+.rev-bar b { color: var(--acc); font-size: 15px; }
+
+.admin-tools {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 12px;
+  flex-wrap: wrap;
+}
+
+.filter-btn {
+  flex: 1;
+  min-width: 80px;
+  padding: 9px 10px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--muted);
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.filter-btn.on {
+  background: var(--acc);
+  color: var(--acc-dark);
+  border-color: var(--acc);
+}
+
+.search-inp {
+  padding: 11px 14px;
+  font-size: 14px;
+  margin-bottom: 12px;
+  border-radius: 14px;
 }
 
 .ord {
@@ -427,7 +476,7 @@ input:focus {
 }
 
 .ord.done {
-  opacity: 0.55;
+  opacity: 0.58;
   border-color: rgba(110, 231, 183, 0.2);
 }
 
@@ -479,9 +528,23 @@ input:focus {
 .row button.ok-btn:hover { background: rgba(110, 231, 183, 0.2); border-color: var(--ok); }
 .row button.del-btn:hover { background: rgba(252, 165, 165, 0.2); border-color: var(--danger); }
 
+.clear-done-btn {
+  width: 100%;
+  padding: 10px;
+  border-radius: 12px;
+  border: 1px solid rgba(252, 165, 165, 0.22);
+  background: rgba(252, 165, 165, 0.08);
+  color: var(--danger);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  margin-top: 6px;
+}
+
 .note { font-size: 12.5px; color: var(--muted); margin: 12px 0 0; }
 .err { color: var(--danger); font-size: 13.5px; margin: 10px 0 0; min-height: 1.2em; }
-.list { max-height: 55vh; overflow-y: auto; padding-right: 4px; }
+.list { max-height: 46vh; overflow-y: auto; padding-right: 4px; }
 .list::-webkit-scrollbar { width: 4px; }
 .list::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.15); border-radius: 4px; }
 
@@ -563,9 +626,15 @@ var T = {
     total: "Total",
     newO: "New",
     doneO: "Ready",
+    rev: "Total Revenue",
+    fAll: "All",
+    fNew: "New",
+    fDone: "Ready",
+    searchPh: "Search by name or address...",
+    clearDone: "Clear completed orders",
     markDone: "Ready ✓",
     del: "Delete",
-    empty: "No orders yet",
+    empty: "No matching orders",
     out: "Log out",
     noAccess: "Database permission error. Check Firebase Rules.",
     local: "Offline mode: orders saved locally.",
@@ -621,9 +690,15 @@ var T = {
     total: "Всего",
     newO: "Новые",
     doneO: "Готово",
+    rev: "Общая сумма",
+    fAll: "Все",
+    fNew: "Новые",
+    fDone: "Готово",
+    searchPh: "Поиск по имени или адресу...",
+    clearDone: "Очистить готовые заказы",
     markDone: "Готов ✓",
     del: "Удалить",
-    empty: "Заказов пока нет",
+    empty: "Заказов не найдено",
     out: "Выйти",
     noAccess: "Нет доступа к базе. Проверьте Rules в Firebase.",
     local: "Локальный режим: заказы только в этом браузере.",
@@ -679,9 +754,15 @@ var T = {
     total: "Jami",
     newO: "Yangi",
     doneO: "Tayyor",
+    rev: "Umumiy tushum",
+    fAll: "Hammasi",
+    fNew: "Yangi",
+    fDone: "Tayyor",
+    searchPh: "Ism yoki manzil bo‘yicha qidirish...",
+    clearDone: "Tayyor buyurtmalarni tozalash",
     markDone: "Tayyor ✓",
     del: "O‘chirish",
-    empty: "Hozircha buyurtmalar yo‘q",
+    empty: "Buyurtmalar topilmadi",
     out: "Chiqish",
     noAccess: "Bazaga ulanishda xatolik. Firebase Rules ni tekshiring.",
     local: "Oflayn rejim: buyurtmalar faqat shu brauzerda saqlanadi.",
@@ -708,16 +789,35 @@ var DB_URL = "https://gulzor-coffe-default-rtdb.firebaseio.com";
 var lang = "uz", step = 0, mode = "shop";
 var o = { name: "", address: "", coffee: "", sizeIdx: 0, top: "none" };
 var orders = [], pollTimer = null, unsub = null, adminNote = "";
+var adminFilter = "all", adminSearch = "", knownOrderIds = null;
 
 var $ = function(id) { return document.getElementById(id); };
 var L = function() { return T[lang]; };
-var fmtPrice = function(n) { return n.toString().replace(/\B(?=(\d{3})+(?!\d))/g, " ") + " " + L().cur; };
+var fmtPrice = function(n) { return (Number(n) || 0).toString().replace(/\B(?=(\d{3})+(?!\d))/g, " ") + " " + L().cur; };
 
 function calcTotal() {
   var cPrice = MENU[o.coffee] ? MENU[o.coffee].price : 0;
   var sAdd = SIZES[o.sizeIdx] ? SIZES[o.sizeIdx].add : 0;
   var tPrice = TOPS[o.top] ? TOPS[o.top].price : 0;
   return cPrice + sAdd + tPrice;
+}
+
+function playBeep() {
+  try {
+    var Ctx = window.AudioContext || window.webkitAudioContext;
+    if (!Ctx) return;
+    var ctx = new Ctx();
+    var osc = ctx.createOscillator();
+    var gain = ctx.createGain();
+    osc.type = "sine";
+    osc.frequency.setValueAtTime(740, ctx.currentTime);
+    gain.gain.setValueAtTime(0.08, ctx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.25);
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    osc.start();
+    osc.stop(ctx.currentTime + 0.26);
+  } catch (e) {}
 }
 
 function h(tag, cls, txt) {
@@ -759,20 +859,33 @@ function saveOrder(ord) {
   }
 }
 
+function applyOrders(nextList) {
+  if (knownOrderIds !== null && mode === "admin") {
+    var hasBrandNew = nextList.some(function(x) {
+      return x.status !== "done" && !knownOrderIds.has(x.id);
+    });
+    if (hasBrandNew) playBeep();
+  }
+  knownOrderIds = new Set(nextList.map(function(x) { return x.id; }));
+  orders = nextList;
+  render();
+}
+
 function fetchOrders() {
-  if (!DB_URL) { adminNote = L().local; orders = lsGet(); render(); return; }
+  if (!DB_URL) { adminNote = L().local; applyOrders(lsGet()); return; }
   fetch(DB_URL.replace(/\/$/, "") + "/orders.json")
     .then(function(r) { if (!r.ok) throw new Error(); return r.json(); })
     .then(function(data) {
       adminNote = "";
-      orders = data ? Object.values(data).sort(function(a, b) { return (b.ts || 0) - (a.ts || 0); }) : [];
-      render();
+      var list = data ? Object.values(data).sort(function(a, b) { return (b.ts || 0) - (a.ts || 0); }) : [];
+      applyOrders(list);
     })
-    .catch(function() { adminNote = L().noAccess; orders = lsGet(); render(); });
+    .catch(function() { adminNote = L().noAccess; applyOrders(lsGet()); });
 }
 
 function subscribe() {
   if (unsub) { try { unsub(); } catch (e) {} unsub = null; }
+  knownOrderIds = null;
   fetchOrders();
   pollTimer = setInterval(fetchOrders, 4000);
   unsub = function() { clearInterval(pollTimer); pollTimer = null; };
@@ -797,6 +910,19 @@ function delOrder(id) {
     fetch(DB_URL.replace(/\/$/, "") + "/orders/" + id + ".json", {
       method: "DELETE"
     }).then(fetchOrders).catch(function() {});
+  }
+}
+
+function clearDoneOrders() {
+  var doneItems = orders.filter(function(x) { return x.status === "done"; });
+  if (!doneItems.length) return;
+  orders = orders.filter(function(x) { return x.status !== "done"; });
+  lsSet(orders);
+  render();
+  if (DB_URL) {
+    Promise.all(doneItems.map(function(x) {
+      return fetch(DB_URL.replace(/\/$/, "") + "/orders/" + x.id + ".json", { method: "DELETE" });
+    })).then(fetchOrders).catch(function() {});
   }
 }
 
@@ -967,16 +1093,54 @@ function renderAdmin(a) {
   var t = L();
   a.appendChild(h("h1", "", t.panel));
   a.appendChild(h("p", "sub", "Gulzor Coffee"));
-  var n = orders.filter(function(x) { return x.status !== "done"; }).length;
+
+  var newCount = orders.filter(function(x) { return x.status !== "done"; }).length;
+  var doneCount = orders.length - newCount;
+  var totalRevenue = orders.reduce(function(acc, x) { return acc + (Number(x.total) || 0); }, 0);
+
   var st = h("div", "stats");
-  [[orders.length, t.total], [n, t.newO], [orders.length - n, t.doneO]].forEach(function(s) {
+  [[orders.length, t.total], [newCount, t.newO], [doneCount, t.doneO]].forEach(function(s) {
     var d = h("div"); d.appendChild(h("b", "", String(s[0]))); d.appendChild(h("span", "", s[1])); st.appendChild(d);
   });
   a.appendChild(st);
 
+  var rev = h("div", "rev-bar");
+  rev.appendChild(h("span", "", "💰 " + t.rev));
+  rev.appendChild(h("b", "", fmtPrice(totalRevenue)));
+  a.appendChild(rev);
+
+  var tools = h("div", "admin-tools");
+  [["all", t.fAll], ["new", t.fNew], ["done", t.fDone]].forEach(function(f) {
+    var fb = btn(f[1], "filter-btn" + (adminFilter === f[0] ? " on" : ""), function() {
+      adminFilter = f[0]; render();
+    });
+    tools.appendChild(fb);
+  });
+  a.appendChild(tools);
+
+  var sInp = h("input", "search-inp");
+  sInp.placeholder = t.searchPh;
+  sInp.value = adminSearch;
+  sInp.oninput = function() {
+    adminSearch = sInp.value;
+    render();
+    var el = a.querySelector(".search-inp");
+    if (el) { el.focus(); el.setSelectionRange(el.value.length, el.value.length); }
+  };
+  a.appendChild(sInp);
+
+  var q = adminSearch.trim().toLowerCase();
+  var filtered = orders.filter(function(x) {
+    if (adminFilter === "new" && x.status === "done") return false;
+    if (adminFilter === "done" && x.status !== "done") return false;
+    if (!q) return true;
+    var hay = ((x.name || "") + " " + (x.address || "") + " " + (t.c[x.coffee] || x.coffee)).toLowerCase();
+    return hay.indexOf(q) !== -1;
+  });
+
   var list = h("div", "list");
-  if (!orders.length) list.appendChild(h("p", "sub", t.empty));
-  orders.forEach(function(x) {
+  if (!filtered.length) list.appendChild(h("p", "sub", t.empty));
+  filtered.forEach(function(x) {
     var c = h("div", "ord" + (x.status === "done" ? " done" : ""));
     var hd = h("h3");
     hd.appendChild(h("span", "", (x.status === "done" ? "✅ " : "🔥 ") + x.name));
@@ -1003,9 +1167,15 @@ function renderAdmin(a) {
     list.appendChild(c);
   });
   a.appendChild(list);
+
+  if (doneCount > 0) {
+    a.appendChild(btn("🧹 " + t.clearDone + " (" + doneCount + ")", "clear-done-btn", clearDoneOrders));
+  }
+
   if (adminNote) a.appendChild(h("p", "note", adminNote));
   a.appendChild(btn(t.out, "btn ghost", function() {
     if (unsub) { try { unsub(); } catch (e) {} unsub = null; }
+    adminFilter = "all"; adminSearch = ""; knownOrderIds = null;
     mode = "shop"; step = 0; render();
   }));
 }
