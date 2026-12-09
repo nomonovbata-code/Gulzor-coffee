@@ -652,7 +652,12 @@ var SIZES = [
   { id: "L (450 ml)", add: 8000 }
 ];
 
-var TOPS = {};
+var TOPS = {
+  none:     { ico: "🚫", price: 0 },
+  cinnamon: { ico: "🌿", price: 2000 },
+  vanilla:  { ico: "🌼", price: 4000 },
+  caramel:  { ico: "🍯", price: 4000 }
+};
 
 var T = {
   en: {
@@ -720,6 +725,12 @@ var T = {
       latte:      "Latte",
       flat_white: "Flat White",
       nesquik:    "Nesquik"
+    },
+    t: {
+      none:     "No extras",
+      cinnamon: "Cinnamon",
+      vanilla:  "Vanilla syrup",
+      caramel:  "Caramel"
     }
   },
   ru: {
@@ -787,6 +798,12 @@ var T = {
       latte:      "Латте",
       flat_white: "Флэт Уайт",
       nesquik:    "Несквик"
+    },
+    t: {
+      none:     "Без добавок",
+      cinnamon: "Корица",
+      vanilla:  "Ванильный сироп",
+      caramel:  "Карамель"
     }
   },
   uz: {
@@ -854,6 +871,12 @@ var T = {
       latte:      "Latte",
       flat_white: "Flat White",
       nesquik:    "Nesquik"
+    },
+    t: {
+      none:     "Qo‘shimchasiz",
+      cinnamon: "Dolchin",
+      vanilla:  "Vanil siropi",
+      caramel:  "Karamel"
     }
   }
 };
@@ -861,7 +884,7 @@ var T = {
 var CODE = "08012016 Islom";
 var DB_URL = "https://gulzor-coffe-default-rtdb.firebaseio.com";
 var lang = "uz", step = 0, mode = "shop";
-var o = { name: "", address: "", coffee: "", sizeIdx: 0, top: "" };
+var o = { name: "", address: "", coffee: "", sizeIdx: 0, top: "none" };
 var orders = [], drinkNotes = {}, pollTimer = null, unsub = null, adminNote = "";
 var adminFilter = "all", adminSearch = "", knownOrderIds = null;
 var selectedNoteDrink = "espresso", noteDraft = "";
@@ -1105,7 +1128,7 @@ function render() {
     Object.keys(MENU).forEach(function(k) {
       g.appendChild(makeCard(MENU[k].ico, t.c[k], drinkNotes[k] || "", fmtPrice(MENU[k].price), function() {
         o.coffee = k;
-        o.top = "";
+        o.top = "none";
         step = 2;
         render();
       }));
@@ -1173,7 +1196,7 @@ function render() {
         address: o.address || "",
         coffee: o.coffee,
         size: SIZES[o.sizeIdx].id,
-        top: o.top || "",
+        top: o.top || "none",
         total: totalVal,
         status: "new",
         ts: Date.now()
@@ -1190,7 +1213,7 @@ function render() {
     sb.appendChild(h("h1", "", t.thanks));
     sb.appendChild(h("p", "sub", t.thx2));
     sb.appendChild(btn(t.again, "btn pri", function() {
-      o = { name: o.name, address: o.address, coffee: "", sizeIdx: 0, top: "" };
+      o = { name: o.name, address: o.address, coffee: "", sizeIdx: 0, top: "none" };
       step = 1; render();
     }));
     a.appendChild(sb);
@@ -1224,7 +1247,6 @@ function renderAdmin(a) {
   a.appendChild(h("h1", "", t.panel));
   a.appendChild(h("p", "sub", "Gulzor Coffee"));
 
-  /* Kofe holati / nimasi yo'qligini belgilash */
   var sb = h("div", "stock-box");
   sb.appendChild(h("div", "card-title", "⚠️ " + t.stockTitle));
   sb.appendChild(h("p", "note", t.stockSub));
