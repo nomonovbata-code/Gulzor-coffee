@@ -2,7 +2,7 @@
 <html lang="uz">
 <head>
 <meta charset="utf-8">
-<title>Gulzor Coffee — Specialty Coffee Pre-Order</title>
+<title>Gulzor Coffee</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -15,7 +15,6 @@
   --ink: #fbf6f0;
   --muted: rgba(251, 246, 240, 0.62);
   --acc: #e5a967;
-  --acc-hover: #f0bc82;
   --acc-dark: #1f130c;
   --ok: #6ee7b7;
   --danger: #fca5a5;
@@ -32,12 +31,11 @@ html, body {
   overflow-x: hidden;
 }
 
-/* Zamonaviy chuqur fon va yumshoq yorug'lik */
 .bg {
   position: fixed;
   inset: 0;
   z-index: 0;
-  background: 
+  background:
     radial-gradient(circle at 15% 15%, rgba(196, 125, 62, 0.22), transparent 45%),
     radial-gradient(circle at 85% 80%, rgba(114, 62, 30, 0.28), transparent 50%),
     radial-gradient(circle at 50% 50%, #1a110d 0%, #0d0806 100%);
@@ -187,9 +185,21 @@ p.sub {
   box-shadow: 0 0 10px rgba(229, 169, 103, 0.4);
 }
 
+.field {
+  margin-bottom: 14px;
+}
+
+.field label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+
 input {
   width: 100%;
-  padding: 16px 18px;
+  padding: 15px 18px;
   border-radius: 16px;
   border: 1px solid rgba(255, 255, 255, 0.14);
   background: rgba(0, 0, 0, 0.35);
@@ -211,14 +221,13 @@ input:focus {
   gap: 12px;
 }
 
-/* Kartochka ko'rinishidagi tanlov tugmalari */
 .card-opt {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 14px;
   width: 100%;
-  padding: 16px 18px;
+  padding: 15px 18px;
   border-radius: 18px;
   border: 1px solid rgba(255, 255, 255, 0.09);
   background: rgba(255, 255, 255, 0.03);
@@ -242,25 +251,19 @@ input:focus {
 }
 
 .card-ico {
-  width: 44px;
-  height: 44px;
+  width: 42px;
+  height: 42px;
   border-radius: 14px;
   background: rgba(229, 169, 103, 0.12);
   display: grid;
   place-items: center;
-  font-size: 22px;
+  font-size: 20px;
   flex-shrink: 0;
 }
 
 .card-title {
   font-weight: 600;
   font-size: 16px;
-  margin-bottom: 3px;
-}
-
-.card-desc {
-  font-size: 13px;
-  color: var(--muted);
 }
 
 .card-price {
@@ -288,7 +291,7 @@ input:focus {
 .btn.pri {
   background: linear-gradient(135deg, #ecc086, #c8823b);
   color: var(--acc-dark);
-  margin-top: 20px;
+  margin-top: 16px;
   box-shadow: 0 10px 25px -5px rgba(229, 169, 103, 0.4);
 }
 
@@ -307,7 +310,6 @@ input:focus {
 
 .btn.ghost:hover { color: var(--ink); }
 
-/* Chek (Receipt) ko'rinishi */
 .receipt {
   background: rgba(0, 0, 0, 0.3);
   border: 1px dashed rgba(255, 255, 255, 0.18);
@@ -328,6 +330,7 @@ input:focus {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 12px;
   font-size: 15px;
 }
 
@@ -365,7 +368,6 @@ input:focus {
   box-shadow: 0 0 30px rgba(110, 231, 183, 0.25);
 }
 
-/* Admin tugmasi va paneli */
 .adminBtn {
   position: fixed;
   right: 18px;
@@ -440,6 +442,12 @@ input:focus {
 .ord-details {
   font-size: 14px;
   color: var(--ink);
+  margin-bottom: 4px;
+}
+
+.ord-addr {
+  font-size: 13px;
+  color: var(--acc);
   margin-bottom: 6px;
 }
 
@@ -497,11 +505,12 @@ input:focus {
 
 <script>
 var MENU = {
-  espresso:   { ico: "☕", price: 15000 },
-  americano:  { ico: "🥃", price: 18000 },
-  cappuccino: { ico: "🤎", price: 24000 },
-  latte:      { ico: "🥛", price: 26000 },
-  raf:        { ico: "✨", price: 28000 }
+  espresso:   { ico: "☕", price: 10000 },
+  americano:  { ico: "🥃", price: 12000 },
+  cappuccino: { ico: "🤎", price: 15000 },
+  latte:      { ico: "🥛", price: 18000 },
+  flat_white: { ico: "🥃", price: 6000 },
+  nesquik:    { ico: "☕", price: 6000 }
 };
 
 var SIZES = [
@@ -519,162 +528,177 @@ var TOPS = {
 
 var T = {
   en: {
-    badge: "Express Pre-Order",
-    sub: "Order ahead and pick up your freshly brewed coffee without waiting.",
+    badge: "Express Order",
+    sub: "Enter your name and address or house number to start.",
     nameQ: "Welcome to Gulzor",
-    ph: "Enter your name",
-    next: "Start Order →",
+    nameLbl: "Your name",
+    ph: "Your name",
+    addrLbl: "Address / House number",
+    addrPh: "e.g. Gulzor st. 12, apt 4",
+    noAddr: "Not specified",
+    next: "Continue →",
     back: "← Back",
-    coffeeQ: "Choose your coffee",
+    coffeeQ: "Choose your drink",
     sizeQ: "Select cup size",
-    topQ: "Any extra flavor?",
+    topQ: "Add an extra?",
     check: "Order Summary",
     name: "Guest",
+    addr: "Address / House",
     coffee: "Drink",
-    size: "Volume",
+    size: "Size",
     top: "Extra",
     pay: "Payment",
     totalSum: "Total",
-    cash: "Cash on pickup",
-    place: "Confirm Order",
-    thanks: "Order Received!",
-    thx2: "Our barista has started preparing your drink. Pay in cash at the counter.",
-    again: "Order Another",
-    needName: "Please enter your name to continue",
-    admin: "Barista",
-    code: "Enter staff access code",
-    enter: "Unlock Panel",
-    wrong: "Incorrect access code",
-    panel: "Barista Dashboard",
-    total: "All Orders",
-    newO: "Active",
-    doneO: "Completed",
-    markDone: "Mark Ready ✓",
-    del: "Remove",
-    empty: "No incoming orders yet",
-    out: "Exit Dashboard",
+    cash: "Cash",
+    place: "Place Order",
+    thanks: "Order Placed!",
+    thx2: "Your order has been sent to the barista.",
+    again: "New Order",
+    needName: "Please enter your name",
+    admin: "Admin",
+    code: "Enter admin code",
+    enter: "Enter",
+    wrong: "Wrong code",
+    panel: "Admin Panel",
+    total: "Total",
+    newO: "New",
+    doneO: "Ready",
+    markDone: "Ready ✓",
+    del: "Delete",
+    empty: "No orders yet",
+    out: "Log out",
     noAccess: "Database permission error. Check Firebase Rules.",
     local: "Offline mode: orders saved locally.",
     cur: "UZS",
     c: {
-      espresso:   { n: "Espresso",   d: "Rich & bold single-origin shot" },
-      americano:  { n: "Americano",  d: "Espresso softened with hot water" },
-      cappuccino: { n: "Cappuccino", d: "Balanced espresso with velvety foam" },
-      latte:      { n: "Caffè Latte",d: "Silky steamed milk over espresso" },
-      raf:        { n: "Vanilla Raf",d: "Creamy whipped espresso & vanilla" }
+      espresso:   "Espresso",
+      americano:  "Americano",
+      cappuccino: "Cappuccino",
+      latte:      "Latte",
+      flat_white: "Flat White",
+      nesquik:    "Nesquik"
     },
-    sDesc: ["Standard cup", "Most popular", "Extra large"],
     t: {
-      none:     { n: "No extras",     d: "Classic pure taste" },
-      cinnamon: { n: "Cinnamon",      d: "Warm aromatic spice dusting" },
-      vanilla:  { n: "Vanilla Syrup", d: "Sweet Madagascan vanilla note" },
-      caramel:  { n: "Salted Caramel",d: "Rich buttery caramel drizzle" }
+      none:     "No extras",
+      cinnamon: "Cinnamon",
+      vanilla:  "Vanilla syrup",
+      caramel:  "Caramel"
     }
   },
   ru: {
-    badge: "Предзаказ кофе",
-    sub: "Закажите заранее и заберите свежесваренный кофе без очереди.",
+    badge: "Быстрый заказ",
+    sub: "Укажите имя и адрес или номер дома.",
     nameQ: "Добро пожаловать",
+    nameLbl: "Ваше имя",
     ph: "Ваше имя",
-    next: "Перейти к меню →",
+    addrLbl: "Адрес / Номер дома",
+    addrPh: "Например: ул. Гулзор, дом 12",
+    noAddr: "Не указан",
+    next: "Далее →",
     back: "← Назад",
     coffeeQ: "Выберите напиток",
     sizeQ: "Выберите объём",
-    topQ: "Добавить сироп или специи?",
-    check: "Ваш заказ",
-    name: "Гость",
+    topQ: "Добавить что-нибудь?",
+    check: "Проверьте заказ",
+    name: "Имя",
+    addr: "Адрес / Дом",
     coffee: "Напиток",
-    size: "Объём",
+    size: "Размер",
     top: "Добавка",
     pay: "Оплата",
     totalSum: "Итого",
-    cash: "Наличными на кассе",
-    place: "Подтвердить заказ",
+    cash: "Наличными",
+    place: "Оформить заказ",
     thanks: "Заказ принят!",
-    thx2: "Бариста уже получил ваш заказ. Оплата наличными при получении.",
+    thx2: "Бариста получил ваш заказ.",
     again: "Новый заказ",
-    needName: "Пожалуйста, введите ваше имя",
-    admin: "Бариста",
-    code: "Введите код доступа",
+    needName: "Введите ваше имя",
+    admin: "Админ",
+    code: "Введите код админа",
     enter: "Войти",
-    wrong: "Неверный код доступа",
-    panel: "Панель бариста",
+    wrong: "Неверный код",
+    panel: "Админ-панель",
     total: "Всего",
     newO: "Новые",
     doneO: "Готово",
     markDone: "Готов ✓",
     del: "Удалить",
-    empty: "Активных заказов пока нет",
+    empty: "Заказов пока нет",
     out: "Выйти",
     noAccess: "Нет доступа к базе. Проверьте Rules в Firebase.",
     local: "Локальный режим: заказы только в этом браузере.",
     cur: "сум",
     c: {
-      espresso:   { n: "Эспрессо",   d: "Насыщенный классический шот" },
-      americano:  { n: "Американо",  d: "Эспрессо с добавлением горячей воды" },
-      cappuccino: { n: "Капучино",   d: "Идеальный баланс кофе и молочной пены" },
-      latte:      { n: "Латте",      d: "Нежный напиток с воздушным молоком" },
-      raf:        { n: "Раф кофе",   d: "Сливочный кофе с ванильным сахаром" }
+      espresso:   "Эспрессо",
+      americano:  "Американо",
+      cappuccino: "Капучино",
+      latte:      "Латте",
+      flat_white: "Флэт Уайт",
+      nesquik:    "Несквик"
     },
-    sDesc: ["Классический", "Оптимальный выбор", "Большой стакан"],
     t: {
-      none:     { n: "Без добавок",      d: "Чистый вкус кофе" },
-      cinnamon: { n: "Корица",           d: "Ароматная пряная посыпка" },
-      vanilla:  { n: "Ванильный сироп",  d: "Мягкая сладкая нотка ванили" },
-      caramel:  { n: "Солёная карамель", d: "Густой карамельный топпинг" }
+      none:     "Без добавок",
+      cinnamon: "Корица",
+      vanilla:  "Ванильный сироп",
+      caramel:  "Карамель"
     }
   },
   uz: {
     badge: "Tezkor buyurtma",
-    sub: "Qahvani oldindan buyurtma qiling va navbatsiz issiq holda olib keting.",
+    sub: "Ismingizni va manzil yoki uy raqamini kiriting.",
     nameQ: "Xush kelibsiz!",
+    nameLbl: "Ismingiz",
     ph: "Ismingizni kiriting",
-    next: "Menyuga o‘tish →",
+    addrLbl: "Manzil / Uy raqami",
+    addrPh: "Masalan: Gulzor ko‘chasi, 12-uy",
+    noAddr: "Kiritilmagan",
+    next: "Davom etish →",
     back: "← Orqaga",
-    coffeeQ: "Qahva turini tanlang",
+    coffeeQ: "Ichimlikni tanlang",
     sizeQ: "Stakan hajmini tanlang",
-    topQ: "Qo‘shimcha ta’m qo‘shamizmi?",
-    check: "Buyurtma cheki",
-    name: "Mijoz",
+    topQ: "Qo‘shimcha qo‘shamizmi?",
+    check: "Buyurtmani tekshiring",
+    name: "Ism",
+    addr: "Manzil / Uy raqami",
     coffee: "Ichimlik",
     size: "Hajm",
     top: "Qo‘shimcha",
-    pay: "To‘lov turi",
+    pay: "To‘lov",
     totalSum: "Jami summa",
-    cash: "Qabul qilganda naqd",
-    place: "Buyurtmani tasdiqlash",
+    cash: "Naqd pul",
+    place: "Buyurtma berish",
     thanks: "Buyurtma qabul qilindi!",
-    thx2: "Barista buyurtmangizni tayyorlashni boshladi. To‘lovni kassada naqd amalga oshirasiz.",
-    again: "Yana buyurtma berish",
-    needName: "Davom etish uchun ismingizni kiriting",
-    admin: "Barista",
-    code: "Admin kirish kodini kiriting",
+    thx2: "Barista buyurtmangizni oldi.",
+    again: "Yangi buyurtma",
+    needName: "Ismingizni kiriting",
+    admin: "Admin",
+    code: "Admin kodini kiriting",
     enter: "Kirish",
-    wrong: "Kod noto‘g‘ri kiritildi",
-    panel: "Barista paneli",
+    wrong: "Kod noto‘g‘ri",
+    panel: "Admin panel",
     total: "Jami",
     newO: "Yangi",
     doneO: "Tayyor",
     markDone: "Tayyor ✓",
     del: "O‘chirish",
-    empty: "Hozircha yangi buyurtmalar yo‘q",
+    empty: "Hozircha buyurtmalar yo‘q",
     out: "Chiqish",
     noAccess: "Bazaga ulanishda xatolik. Firebase Rules ni tekshiring.",
     local: "Oflayn rejim: buyurtmalar faqat shu brauzerda saqlanadi.",
     cur: "so‘m",
     c: {
-      espresso:   { n: "Espresso",   d: "Quyuq va tetiklantiruvchi klassik qahva" },
-      americano:  { n: "Amerikano",  d: "Issiq suv bilan yumshatilgan espresso" },
-      cappuccino: { n: "Kapuchino",  d: "Espresso va mayin sut ko‘pigi uyg‘unligi" },
-      latte:      { n: "Latte",      d: "Ko‘pirtirilgan iliq sutli nafis qahva" },
-      raf:        { n: "Raf qahva",  d: "Qaymoqli va vanilli maxsus ichimlik" }
+      espresso:   "Espresso",
+      americano:  "Amerikano",
+      cappuccino: "Kapuchino",
+      latte:      "Latte",
+      flat_white: "Flat White",
+      nesquik:    "Nesquik"
     },
-    sDesc: ["Standart hajm", "Eng ko‘p tanlanadigan", "Katta stakan"],
     t: {
-      none:     { n: "Qo‘shimchasiz",   d: "Qahvaning asl tabiiy ta’mi" },
-      cinnamon: { n: "Dolchin (Koritsa)",d: "Xushbo‘y ziravor sepilmasi" },
-      vanilla:  { n: "Vanil siropi",    d: "Mayin shirin vanil ifori" },
-      caramel:  { n: "Karamel siropi",  d: "Quyuq karamelli shirin ta’m" }
+      none:     "Qo‘shimchasiz",
+      cinnamon: "Dolchin",
+      vanilla:  "Vanil siropi",
+      caramel:  "Karamel"
     }
   }
 };
@@ -682,7 +706,7 @@ var T = {
 var CODE = "08012016 Islom";
 var DB_URL = "https://gulzor-coffe-default-rtdb.firebaseio.com";
 var lang = "uz", step = 0, mode = "shop";
-var o = { name: "", coffee: "", sizeIdx: 0, top: "none" };
+var o = { name: "", address: "", coffee: "", sizeIdx: 0, top: "none" };
 var orders = [], pollTimer = null, unsub = null, adminNote = "";
 
 var $ = function(id) { return document.getElementById(id); };
@@ -709,14 +733,11 @@ function btn(txt, cls, fn) {
   return b;
 }
 
-function makeCard(ico, title, desc, priceText, fn) {
+function makeCard(ico, title, priceText, fn) {
   var b = h("button", "card-opt");
   var left = h("div", "card-left");
   left.appendChild(h("div", "card-ico", ico));
-  var info = h("div");
-  info.appendChild(h("div", "card-title", title));
-  if (desc) info.appendChild(h("div", "card-desc", desc));
-  left.appendChild(info);
+  left.appendChild(h("div", "card-title", title));
   b.appendChild(left);
   if (priceText) b.appendChild(h("div", "card-price", priceText));
   b.onclick = fn;
@@ -806,22 +827,36 @@ function render() {
     a.appendChild(h("span", "badge", t.badge));
     a.appendChild(h("h1", "", t.nameQ));
     a.appendChild(h("p", "sub", t.sub));
-    var i = h("input"); i.placeholder = t.ph; i.value = o.name; i.maxLength = 40;
-    a.appendChild(i);
+
+    var f1 = h("div", "field");
+    f1.appendChild(h("label", "", t.nameLbl));
+    var iName = h("input"); iName.placeholder = t.ph; iName.value = o.name; iName.maxLength = 40;
+    f1.appendChild(iName);
+    a.appendChild(f1);
+
+    var f2 = h("div", "field");
+    f2.appendChild(h("label", "", t.addrLbl));
+    var iAddr = h("input"); iAddr.placeholder = t.addrPh; iAddr.value = o.address; iAddr.maxLength = 100;
+    f2.appendChild(iAddr);
+    a.appendChild(f2);
+
     var er = h("p", "err"); a.appendChild(er);
     var go = function() {
-      var v = i.value.trim();
-      if (!v) { er.textContent = t.needName; return; }
-      o.name = v; step = 1; render();
+      var v = iName.value.trim();
+      if (!v) { er.textContent = t.needName; iName.focus(); return; }
+      o.name = v;
+      o.address = iAddr.value.trim();
+      step = 1; render();
     };
-    i.onkeydown = function(e) { if (e.key === "Enter") go(); };
+    iName.onkeydown = function(e) { if (e.key === "Enter") go(); };
+    iAddr.onkeydown = function(e) { if (e.key === "Enter") go(); };
     a.appendChild(btn(t.next, "btn pri", go));
   } else if (step === 1) {
     a.appendChild(h("h1", "", t.coffeeQ));
     a.appendChild(h("p", "sub", "👋 " + o.name));
     var g = h("div", "opts");
     Object.keys(MENU).forEach(function(k) {
-      g.appendChild(makeCard(MENU[k].ico, t.c[k].n, t.c[k].d, fmtPrice(MENU[k].price), function() {
+      g.appendChild(makeCard(MENU[k].ico, t.c[k], fmtPrice(MENU[k].price), function() {
         o.coffee = k; step = 2; render();
       }));
     });
@@ -829,12 +864,12 @@ function render() {
     a.appendChild(btn(t.back, "btn ghost", function() { step = 0; render(); }));
   } else if (step === 2) {
     a.appendChild(h("h1", "", t.sizeQ));
-    a.appendChild(h("p", "sub", MENU[o.coffee].ico + " " + t.c[o.coffee].n));
+    a.appendChild(h("p", "sub", MENU[o.coffee].ico + " " + t.c[o.coffee]));
     var g2 = h("div", "opts");
     SIZES.forEach(function(s, idx) {
       var pTxt = s.add === 0 ? fmtPrice(MENU[o.coffee].price) : "+" + fmtPrice(s.add);
       var icos = ["🥤", "☕", "🧋"];
-      g2.appendChild(makeCard(icos[idx], s.id, t.sDesc[idx], pTxt, function() {
+      g2.appendChild(makeCard(icos[idx], s.id, pTxt, function() {
         o.sizeIdx = idx; step = 3; render();
       }));
     });
@@ -842,11 +877,11 @@ function render() {
     a.appendChild(btn(t.back, "btn ghost", function() { step = 1; render(); }));
   } else if (step === 3) {
     a.appendChild(h("h1", "", t.topQ));
-    a.appendChild(h("p", "sub", t.c[o.coffee].n + " · " + SIZES[o.sizeIdx].id));
+    a.appendChild(h("p", "sub", t.c[o.coffee] + " · " + SIZES[o.sizeIdx].id));
     var g3 = h("div", "opts");
     Object.keys(TOPS).forEach(function(k) {
       var pTxt = TOPS[k].price === 0 ? "0 " + t.cur : "+" + fmtPrice(TOPS[k].price);
-      g3.appendChild(makeCard(TOPS[k].ico, t.t[k].n, t.t[k].d, pTxt, function() {
+      g3.appendChild(makeCard(TOPS[k].ico, t.t[k], pTxt, function() {
         o.top = k; step = 4; render();
       }));
     });
@@ -860,9 +895,10 @@ function render() {
     var totalVal = calcTotal();
     [
       [t.name, o.name],
-      [t.coffee, t.c[o.coffee].n],
+      [t.addr, o.address || t.noAddr],
+      [t.coffee, t.c[o.coffee]],
       [t.size, SIZES[o.sizeIdx].id],
-      [t.top, t.t[o.top].n],
+      [t.top, t.t[o.top]],
       [t.pay, "💵 " + t.cash]
     ].forEach(function(r) {
       var li = h("li");
@@ -881,6 +917,7 @@ function render() {
       saveOrder({
         id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
         name: o.name,
+        address: o.address || "",
         coffee: o.coffee,
         size: SIZES[o.sizeIdx].id,
         top: o.top,
@@ -897,7 +934,7 @@ function render() {
     sb.appendChild(h("h1", "", t.thanks));
     sb.appendChild(h("p", "sub", t.thx2));
     sb.appendChild(btn(t.again, "btn pri", function() {
-      o = { name: o.name, coffee: "", sizeIdx: 0, top: "none" };
+      o = { name: o.name, address: o.address, coffee: "", sizeIdx: 0, top: "none" };
       step = 1; render();
     }));
     a.appendChild(sb);
@@ -906,7 +943,6 @@ function render() {
 
 function renderLogin(a) {
   var t = L();
-  a.appendChild(h("span", "badge", "Staff Only"));
   a.appendChild(h("h1", "", t.admin));
   a.appendChild(h("p", "sub", t.code));
   var i = h("input"); i.type = "password"; i.autocomplete = "off"; i.placeholder = "••••••••";
@@ -930,7 +966,7 @@ function fmtTime(ts) {
 function renderAdmin(a) {
   var t = L();
   a.appendChild(h("h1", "", t.panel));
-  a.appendChild(h("p", "sub", "Gulzor Coffee Live Orders"));
+  a.appendChild(h("p", "sub", "Gulzor Coffee"));
   var n = orders.filter(function(x) { return x.status !== "done"; }).length;
   var st = h("div", "stats");
   [[orders.length, t.total], [n, t.newO], [orders.length - n, t.doneO]].forEach(function(s) {
@@ -947,9 +983,12 @@ function renderAdmin(a) {
     hd.appendChild(h("small", "", fmtTime(x.ts)));
     c.appendChild(hd);
 
-    var cName = (t.c[x.coffee] && t.c[x.coffee].n) ? t.c[x.coffee].n : x.coffee;
-    var tName = (t.t[x.top] && t.t[x.top].n) ? t.t[x.top].n : x.top;
+    var cName = t.c[x.coffee] || x.coffee;
+    var tName = t.t[x.top] || x.top;
     c.appendChild(h("div", "ord-details", cName + " · " + x.size + " · " + tName));
+    if (x.address) {
+      c.appendChild(h("div", "ord-addr", "📍 " + x.address));
+    }
     var priceInfo = x.total ? (" · " + fmtPrice(x.total)) : "";
     c.appendChild(h("small", "", "💵 " + t.cash + priceInfo));
 
