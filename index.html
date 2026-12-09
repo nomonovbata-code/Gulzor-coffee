@@ -509,7 +509,7 @@ var MENU = {
   americano:  { ico: "🥃", price: 12000 },
   cappuccino: { ico: "🤎", price: 15000 },
   latte:      { ico: "🥛", price: 18000 },
-  flat_white: { ico: "🥃", price: 6000 },
+  flat_white: { ico: "🥃", price: 14000 },
   nesquik:    { ico: "☕", price: 6000 }
 };
 
@@ -867,7 +867,7 @@ function render() {
     a.appendChild(h("p", "sub", MENU[o.coffee].ico + " " + t.c[o.coffee]));
     var g2 = h("div", "opts");
     SIZES.forEach(function(s, idx) {
-      var pTxt = s.add === 0 ? fmtPrice(MENU[o.coffee].price) : "+" + fmtPrice(s.add);
+      var pTxt = "+" + fmtPrice(s.add);
       var icos = ["🥤", "☕", "🧋"];
       g2.appendChild(makeCard(icos[idx], s.id, pTxt, function() {
         o.sizeIdx = idx; step = 3; render();
