@@ -17,6 +17,7 @@
   --acc: #e5a967;
   --acc-dark: #1f130c;
   --ok: #6ee7b7;
+  --warn: #fbbf24;
   --danger: #fca5a5;
 }
 
@@ -159,6 +160,13 @@ h1 {
   letter-spacing: -0.3px;
 }
 
+h2 {
+  font-family: 'Playfair Display', serif;
+  margin: 22px 0 10px;
+  font-size: 20px;
+  font-weight: 700;
+}
+
 p.sub {
   margin: 0 0 24px;
   color: var(--muted);
@@ -197,21 +205,26 @@ p.sub {
   margin-bottom: 6px;
 }
 
-input {
+input, select {
   width: 100%;
-  padding: 15px 18px;
+  padding: 14px 16px;
   border-radius: 16px;
   border: 1px solid rgba(255, 255, 255, 0.14);
   background: rgba(0, 0, 0, 0.35);
   color: var(--ink);
   font-family: inherit;
-  font-size: 16px;
+  font-size: 15px;
   outline: none;
   transition: border-color 0.2s, box-shadow 0.2s;
 }
 
+select option {
+  background: #1a110d;
+  color: var(--ink);
+}
+
 input::placeholder { color: rgba(251, 246, 240, 0.35); }
-input:focus {
+input:focus, select:focus {
   border-color: var(--acc);
   box-shadow: 0 0 0 3px rgba(229, 169, 103, 0.15);
 }
@@ -248,6 +261,7 @@ input:focus {
   display: flex;
   align-items: center;
   gap: 14px;
+  min-width: 0;
 }
 
 .card-ico {
@@ -264,6 +278,13 @@ input:focus {
 .card-title {
   font-weight: 600;
   font-size: 16px;
+}
+
+.card-alert {
+  margin-top: 4px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--warn);
 }
 
 .card-price {
@@ -300,6 +321,19 @@ input:focus {
   transform: translateY(-1px);
 }
 
+.btn.sec {
+  background: rgba(229, 169, 103, 0.14);
+  border: 1px solid rgba(229, 169, 103, 0.35);
+  color: var(--acc);
+  padding: 12px 16px;
+  font-size: 14px;
+  margin-top: 8px;
+}
+
+.btn.sec:hover {
+  background: rgba(229, 169, 103, 0.24);
+}
+
 .btn.ghost {
   margin-top: 10px;
   background: transparent;
@@ -309,6 +343,42 @@ input:focus {
 }
 
 .btn.ghost:hover { color: var(--ink); }
+
+.stock-box {
+  padding: 16px;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(229, 169, 103, 0.2);
+  margin-bottom: 18px;
+}
+
+.stock-note-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 12px;
+  border-radius: 12px;
+  background: rgba(251, 191, 36, 0.08);
+  border: 1px solid rgba(251, 191, 36, 0.22);
+  margin-top: 8px;
+  font-size: 13px;
+}
+
+.stock-note-item b { color: var(--ink); }
+.stock-note-item span { color: var(--warn); }
+
+.mini-del {
+  border: 1px solid rgba(252, 165, 165, 0.28);
+  background: rgba(252, 165, 165, 0.12);
+  color: var(--danger);
+  border-radius: 9px;
+  padding: 5px 9px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  flex-shrink: 0;
+}
 
 .receipt {
   background: rgba(0, 0, 0, 0.3);
@@ -544,7 +614,7 @@ input:focus {
 
 .note { font-size: 12.5px; color: var(--muted); margin: 12px 0 0; }
 .err { color: var(--danger); font-size: 13.5px; margin: 10px 0 0; min-height: 1.2em; }
-.list { max-height: 46vh; overflow-y: auto; padding-right: 4px; }
+.list { max-height: 42vh; overflow-y: auto; padding-right: 4px; }
 .list::-webkit-scrollbar { width: 4px; }
 .list::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.15); border-radius: 4px; }
 
@@ -582,12 +652,7 @@ var SIZES = [
   { id: "L (450 ml)", add: 8000 }
 ];
 
-var TOPS = {
-  none:     { ico: "🚫", price: 0 },
-  cinnamon: { ico: "🌿", price: 2000 },
-  vanilla:  { ico: "🌼", price: 4000 },
-  caramel:  { ico: "🍯", price: 4000 }
-};
+var TOPS = {};
 
 var T = {
   en: {
@@ -610,6 +675,7 @@ var T = {
     coffee: "Drink",
     size: "Size",
     top: "Extra",
+    noTops: "No extras available",
     pay: "Payment",
     totalSum: "Total",
     cash: "Cash",
@@ -623,6 +689,14 @@ var T = {
     enter: "Enter",
     wrong: "Wrong code",
     panel: "Admin Panel",
+    stockTitle: "Drink availability notes",
+    stockSub: "Pick a drink and write what is missing — buyers will see it.",
+    pickDrinkLbl: "Select drink",
+    missingLbl: "What is missing?",
+    missingPh: "e.g. Milk is out / No beans left",
+    saveNote: "Save note",
+    clearNote: "Clear",
+    ordersTitle: "Orders",
     total: "Total",
     newO: "New",
     doneO: "Ready",
@@ -634,7 +708,7 @@ var T = {
     clearDone: "Clear completed orders",
     markDone: "Ready ✓",
     del: "Delete",
-    empty: "No matching orders",
+    empty: "No orders found",
     out: "Log out",
     noAccess: "Database permission error. Check Firebase Rules.",
     local: "Offline mode: orders saved locally.",
@@ -646,12 +720,6 @@ var T = {
       latte:      "Latte",
       flat_white: "Flat White",
       nesquik:    "Nesquik"
-    },
-    t: {
-      none:     "No extras",
-      cinnamon: "Cinnamon",
-      vanilla:  "Vanilla syrup",
-      caramel:  "Caramel"
     }
   },
   ru: {
@@ -674,6 +742,7 @@ var T = {
     coffee: "Напиток",
     size: "Размер",
     top: "Добавка",
+    noTops: "Без добавок",
     pay: "Оплата",
     totalSum: "Итого",
     cash: "Наличными",
@@ -687,6 +756,14 @@ var T = {
     enter: "Войти",
     wrong: "Неверный код",
     panel: "Админ-панель",
+    stockTitle: "Заметки по напиткам",
+    stockSub: "Выберите напиток и напишите, чего не хватает — покупатели увидят это.",
+    pickDrinkLbl: "Выберите напиток",
+    missingLbl: "Чего не хватает?",
+    missingPh: "Например: закончилось молоко",
+    saveNote: "Сохранить заметку",
+    clearNote: "Убрать",
+    ordersTitle: "Заказы",
     total: "Всего",
     newO: "Новые",
     doneO: "Готово",
@@ -710,12 +787,6 @@ var T = {
       latte:      "Латте",
       flat_white: "Флэт Уайт",
       nesquik:    "Несквик"
-    },
-    t: {
-      none:     "Без добавок",
-      cinnamon: "Корица",
-      vanilla:  "Ванильный сироп",
-      caramel:  "Карамель"
     }
   },
   uz: {
@@ -738,6 +809,7 @@ var T = {
     coffee: "Ichimlik",
     size: "Hajm",
     top: "Qo‘shimcha",
+    noTops: "Qo‘shimchalarsiz",
     pay: "To‘lov",
     totalSum: "Jami summa",
     cash: "Naqd pul",
@@ -751,6 +823,14 @@ var T = {
     enter: "Kirish",
     wrong: "Kod noto‘g‘ri",
     panel: "Admin panel",
+    stockTitle: "Kofe holati / Nimasi yo‘q?",
+    stockSub: "Kofeni tanlang va nimasi tugaganini yozing — buyurtmachilarga ko‘rinadi.",
+    pickDrinkLbl: "Kofeni tanlang",
+    missingLbl: "Nimasi yo‘q?",
+    missingPh: "Masalan: sut tugadi yoki shakar yo‘q",
+    saveNote: "Saqlash",
+    clearNote: "O‘chirish",
+    ordersTitle: "Buyurtmalar",
     total: "Jami",
     newO: "Yangi",
     doneO: "Tayyor",
@@ -774,12 +854,6 @@ var T = {
       latte:      "Latte",
       flat_white: "Flat White",
       nesquik:    "Nesquik"
-    },
-    t: {
-      none:     "Qo‘shimchasiz",
-      cinnamon: "Dolchin",
-      vanilla:  "Vanil siropi",
-      caramel:  "Karamel"
     }
   }
 };
@@ -787,18 +861,23 @@ var T = {
 var CODE = "08012016 Islom";
 var DB_URL = "https://gulzor-coffe-default-rtdb.firebaseio.com";
 var lang = "uz", step = 0, mode = "shop";
-var o = { name: "", address: "", coffee: "", sizeIdx: 0, top: "none" };
-var orders = [], pollTimer = null, unsub = null, adminNote = "";
+var o = { name: "", address: "", coffee: "", sizeIdx: 0, top: "" };
+var orders = [], drinkNotes = {}, pollTimer = null, unsub = null, adminNote = "";
 var adminFilter = "all", adminSearch = "", knownOrderIds = null;
+var selectedNoteDrink = "espresso", noteDraft = "";
 
 var $ = function(id) { return document.getElementById(id); };
 var L = function() { return T[lang]; };
 var fmtPrice = function(n) { return (Number(n) || 0).toString().replace(/\B(?=(\d{3})+(?!\d))/g, " ") + " " + L().cur; };
 
+function hasTops() {
+  return TOPS && Object.keys(TOPS).length > 0;
+}
+
 function calcTotal() {
   var cPrice = MENU[o.coffee] ? MENU[o.coffee].price : 0;
   var sAdd = SIZES[o.sizeIdx] ? SIZES[o.sizeIdx].add : 0;
-  var tPrice = TOPS[o.top] ? TOPS[o.top].price : 0;
+  var tPrice = (hasTops() && TOPS[o.top]) ? TOPS[o.top].price : 0;
   return cPrice + sAdd + tPrice;
 }
 
@@ -833,11 +912,14 @@ function btn(txt, cls, fn) {
   return b;
 }
 
-function makeCard(ico, title, priceText, fn) {
+function makeCard(ico, title, alertText, priceText, fn) {
   var b = h("button", "card-opt");
   var left = h("div", "card-left");
   left.appendChild(h("div", "card-ico", ico));
-  left.appendChild(h("div", "card-title", title));
+  var col = h("div");
+  col.appendChild(h("div", "card-title", title));
+  if (alertText) col.appendChild(h("div", "card-alert", "⚠️ " + alertText));
+  left.appendChild(col);
   b.appendChild(left);
   if (priceText) b.appendChild(h("div", "card-price", priceText));
   b.onclick = fn;
@@ -847,6 +929,8 @@ function makeCard(ico, title, priceText, fn) {
 /* ---------- Firebase Realtime Database ---------- */
 function lsGet() { try { return JSON.parse(localStorage.getItem("gc_orders") || "[]"); } catch (e) { return []; } }
 function lsSet(a) { try { localStorage.setItem("gc_orders", JSON.stringify(a)); } catch (e) {} }
+function lsNotesGet() { try { return JSON.parse(localStorage.getItem("gc_drink_notes") || "{}"); } catch (e) { return {}; } }
+function lsNotesSet(obj) { try { localStorage.setItem("gc_drink_notes", JSON.stringify(obj)); } catch (e) {} }
 
 function saveOrder(ord) {
   var a = lsGet(); a.unshift(ord); lsSet(a);
@@ -857,6 +941,39 @@ function saveOrder(ord) {
       body: JSON.stringify(ord)
     }).catch(function() {});
   }
+}
+
+function saveDrinkNote(drinkKey, text) {
+  var clean = (text || "").trim();
+  if (clean) drinkNotes[drinkKey] = clean;
+  else delete drinkNotes[drinkKey];
+  lsNotesSet(drinkNotes);
+  render();
+  if (DB_URL) {
+    fetch(DB_URL.replace(/\/$/, "") + "/drink_notes/" + drinkKey + ".json", {
+      method: "PUT",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(clean || null)
+    }).then(fetchDrinkNotes).catch(function() {});
+  }
+}
+
+function fetchDrinkNotes() {
+  if (!DB_URL) { drinkNotes = lsNotesGet(); render(); return; }
+  fetch(DB_URL.replace(/\/$/, "") + "/drink_notes.json")
+    .then(function(r) { if (!r.ok) throw new Error(); return r.json(); })
+    .then(function(data) {
+      var cleanMap = {};
+      if (data && typeof data === "object") {
+        Object.keys(data).forEach(function(k) {
+          if (data[k] && String(data[k]).trim()) cleanMap[k] = String(data[k]).trim();
+        });
+      }
+      drinkNotes = cleanMap;
+      lsNotesSet(cleanMap);
+      render();
+    })
+    .catch(function() { drinkNotes = lsNotesGet(); });
 }
 
 function applyOrders(nextList) {
@@ -887,7 +1004,11 @@ function subscribe() {
   if (unsub) { try { unsub(); } catch (e) {} unsub = null; }
   knownOrderIds = null;
   fetchOrders();
-  pollTimer = setInterval(fetchOrders, 4000);
+  fetchDrinkNotes();
+  pollTimer = setInterval(function() {
+    fetchOrders();
+    fetchDrinkNotes();
+  }, 4000);
   unsub = function() { clearInterval(pollTimer); pollTimer = null; };
 }
 
@@ -938,7 +1059,7 @@ function drawLang() {
 
 function steps(n) {
   var s = h("div", "steps");
-  for (var i = 0; i < 5; i++) s.appendChild(h("i", i <= n ? "on" : ""));
+  for (var i = 0; i < 4; i++) s.appendChild(h("i", i <= n ? "on" : ""));
   return s;
 }
 
@@ -947,7 +1068,7 @@ function render() {
   if (mode === "login") return renderLogin(a);
   if (mode === "admin") return renderAdmin(a);
 
-  if (step < 5) a.appendChild(steps(step));
+  if (step < 4) a.appendChild(steps(step));
 
   if (step === 0) {
     a.appendChild(h("span", "badge", t.badge));
@@ -982,49 +1103,55 @@ function render() {
     a.appendChild(h("p", "sub", "👋 " + o.name));
     var g = h("div", "opts");
     Object.keys(MENU).forEach(function(k) {
-      g.appendChild(makeCard(MENU[k].ico, t.c[k], fmtPrice(MENU[k].price), function() {
-        o.coffee = k; step = 2; render();
+      g.appendChild(makeCard(MENU[k].ico, t.c[k], drinkNotes[k] || "", fmtPrice(MENU[k].price), function() {
+        o.coffee = k;
+        o.top = "";
+        step = 2;
+        render();
       }));
     });
     a.appendChild(g);
     a.appendChild(btn(t.back, "btn ghost", function() { step = 0; render(); }));
   } else if (step === 2) {
     a.appendChild(h("h1", "", t.sizeQ));
-    a.appendChild(h("p", "sub", MENU[o.coffee].ico + " " + t.c[o.coffee]));
+    a.appendChild(h("p", "sub", MENU[o.coffee].ico + " " + t.c[o.coffee] + (drinkNotes[o.coffee] ? " · ⚠️ " + drinkNotes[o.coffee] : "")));
     var g2 = h("div", "opts");
     SIZES.forEach(function(s, idx) {
       var pTxt = "+" + fmtPrice(s.add);
       var icos = ["🥤", "☕", "🧋"];
-      g2.appendChild(makeCard(icos[idx], s.id, pTxt, function() {
-        o.sizeIdx = idx; step = 3; render();
+      g2.appendChild(makeCard(icos[idx], s.id, "", pTxt, function() {
+        o.sizeIdx = idx;
+        step = hasTops() ? 3 : 4;
+        render();
       }));
     });
     a.appendChild(g2);
     a.appendChild(btn(t.back, "btn ghost", function() { step = 1; render(); }));
-  } else if (step === 3) {
+  } else if (step === 3 && hasTops()) {
     a.appendChild(h("h1", "", t.topQ));
     a.appendChild(h("p", "sub", t.c[o.coffee] + " · " + SIZES[o.sizeIdx].id));
     var g3 = h("div", "opts");
     Object.keys(TOPS).forEach(function(k) {
       var pTxt = TOPS[k].price === 0 ? "0 " + t.cur : "+" + fmtPrice(TOPS[k].price);
-      g3.appendChild(makeCard(TOPS[k].ico, t.t[k], pTxt, function() {
+      g3.appendChild(makeCard(TOPS[k].ico, t.t[k], "", pTxt, function() {
         o.top = k; step = 4; render();
       }));
     });
     a.appendChild(g3);
     a.appendChild(btn(t.back, "btn ghost", function() { step = 2; render(); }));
-  } else if (step === 4) {
+  } else {
     a.appendChild(h("h1", "", t.check));
     a.appendChild(h("p", "sub", ""));
     var box = h("div", "receipt");
     var ul = h("ul", "sum");
     var totalVal = calcTotal();
+    var topLabel = (hasTops() && TOPS[o.top] && t.t && t.t[o.top]) ? t.t[o.top] : t.noTops;
     [
       [t.name, o.name],
       [t.addr, o.address || t.noAddr],
       [t.coffee, t.c[o.coffee]],
       [t.size, SIZES[o.sizeIdx].id],
-      [t.top, t.t[o.top]],
+      [t.top, topLabel],
       [t.pay, "💵 " + t.cash]
     ].forEach(function(r) {
       var li = h("li");
@@ -1046,21 +1173,24 @@ function render() {
         address: o.address || "",
         coffee: o.coffee,
         size: SIZES[o.sizeIdx].id,
-        top: o.top,
+        top: o.top || "",
         total: totalVal,
         status: "new",
         ts: Date.now()
       });
       step = 5; render();
     }));
-    a.appendChild(btn(t.back, "btn ghost", function() { step = 3; render(); }));
-  } else {
+    a.appendChild(btn(t.back, "btn ghost", function() { step = hasTops() ? 3 : 2; render(); }));
+  }
+
+  if (step === 5) {
+    a.textContent = "";
     var sb = h("div", "success-box");
     sb.appendChild(h("div", "check-circle", "✓"));
     sb.appendChild(h("h1", "", t.thanks));
     sb.appendChild(h("p", "sub", t.thx2));
     sb.appendChild(btn(t.again, "btn pri", function() {
-      o = { name: o.name, address: o.address, coffee: "", sizeIdx: 0, top: "none" };
+      o = { name: o.name, address: o.address, coffee: "", sizeIdx: 0, top: "" };
       step = 1; render();
     }));
     a.appendChild(sb);
@@ -1093,6 +1223,62 @@ function renderAdmin(a) {
   var t = L();
   a.appendChild(h("h1", "", t.panel));
   a.appendChild(h("p", "sub", "Gulzor Coffee"));
+
+  /* Kofe holati / nimasi yo'qligini belgilash */
+  var sb = h("div", "stock-box");
+  sb.appendChild(h("div", "card-title", "⚠️ " + t.stockTitle));
+  sb.appendChild(h("p", "note", t.stockSub));
+
+  var fDrink = h("div", "field");
+  fDrink.style.marginTop = "12px";
+  fDrink.appendChild(h("label", "", t.pickDrinkLbl));
+  var sel = h("select");
+  Object.keys(MENU).forEach(function(k) {
+    var opt = h("option", "", MENU[k].ico + " " + t.c[k] + (drinkNotes[k] ? " (" + drinkNotes[k] + ")" : ""));
+    opt.value = k;
+    if (k === selectedNoteDrink) opt.selected = true;
+    sel.appendChild(opt);
+  });
+  sel.onchange = function() {
+    selectedNoteDrink = sel.value;
+    noteDraft = drinkNotes[selectedNoteDrink] || "";
+    render();
+  };
+  fDrink.appendChild(sel);
+  sb.appendChild(fDrink);
+
+  var fMiss = h("div", "field");
+  fMiss.appendChild(h("label", "", t.missingLbl));
+  var mInp = h("input");
+  mInp.placeholder = t.missingPh;
+  mInp.value = noteDraft;
+  mInp.oninput = function() { noteDraft = mInp.value; };
+  fMiss.appendChild(mInp);
+  sb.appendChild(fMiss);
+
+  sb.appendChild(btn(t.saveNote, "btn sec", function() {
+    saveDrinkNote(selectedNoteDrink, noteDraft);
+    noteDraft = "";
+  }));
+
+  var activeNotes = Object.keys(drinkNotes);
+  if (activeNotes.length) {
+    activeNotes.forEach(function(k) {
+      var rowN = h("div", "stock-note-item");
+      var txtN = h("div");
+      txtN.appendChild(h("b", "", MENU[k].ico + " " + (t.c[k] || k) + ": "));
+      txtN.appendChild(h("span", "", drinkNotes[k]));
+      rowN.appendChild(txtN);
+      var bClr = btn(t.clearNote, "mini-del", function() {
+        saveDrinkNote(k, "");
+      });
+      rowN.appendChild(bClr);
+      sb.appendChild(rowN);
+    });
+  }
+  a.appendChild(sb);
+
+  a.appendChild(h("h2", "", t.ordersTitle));
 
   var newCount = orders.filter(function(x) { return x.status !== "done"; }).length;
   var doneCount = orders.length - newCount;
@@ -1148,8 +1334,8 @@ function renderAdmin(a) {
     c.appendChild(hd);
 
     var cName = t.c[x.coffee] || x.coffee;
-    var tName = t.t[x.top] || x.top;
-    c.appendChild(h("div", "ord-details", cName + " · " + x.size + " · " + tName));
+    var tName = (x.top && t.t && t.t[x.top]) ? (" · " + t.t[x.top]) : "";
+    c.appendChild(h("div", "ord-details", cName + " · " + x.size + tName));
     if (x.address) {
       c.appendChild(h("div", "ord-addr", "📍 " + x.address));
     }
@@ -1181,7 +1367,9 @@ function renderAdmin(a) {
 }
 
 $("adminBtn").onclick = function() { mode = mode === "shop" ? "login" : mode; render(); };
-drawLang(); render();
+fetchDrinkNotes();
+drawLang();
+render();
 </script>
 </body>
 </html>
