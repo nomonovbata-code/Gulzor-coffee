@@ -2,20 +2,21 @@
 <html lang="uz">
 <head>
 <meta charset="utf-8">
-<title>Gulzor Coffee</title>
+<title>Gulzor Coffee 🎄</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root {
-  --bg-dark: #0f0a08;
-  --card-bg: rgba(28, 20, 16, 0.72);
-  --card-border: rgba(242, 182, 109, 0.18);
-  --ink: #fbf6f0;
-  --muted: rgba(251, 246, 240, 0.62);
-  --acc: #e5a967;
-  --acc-dark: #1f130c;
+  --bg-dark: #091311;
+  --card-bg: rgba(15, 29, 25, 0.78);
+  --card-border: rgba(247, 201, 126, 0.24);
+  --ink: #fbf8f3;
+  --muted: rgba(251, 248, 243, 0.66);
+  --acc: #f5be6b;
+  --acc-dark: #161006;
+  --pine: #1c4a3b;
   --ok: #6ee7b7;
   --warn: #fbbf24;
   --danger: #fca5a5;
@@ -32,34 +33,82 @@ html, body {
   overflow-x: hidden;
 }
 
+/* Yangi yil foni: chuqur qishki archa o'rmoni, oltin chiroqchalar va qor */
 .bg {
   position: fixed;
   inset: 0;
   z-index: 0;
   background:
-    radial-gradient(circle at 15% 15%, rgba(196, 125, 62, 0.22), transparent 45%),
-    radial-gradient(circle at 85% 80%, rgba(114, 62, 30, 0.28), transparent 50%),
-    radial-gradient(circle at 50% 50%, #1a110d 0%, #0d0806 100%);
+    radial-gradient(circle at 14% 16%, rgba(245, 190, 107, 0.22), transparent 42%),
+    radial-gradient(circle at 86% 18%, rgba(220, 68, 68, 0.16), transparent 44%),
+    radial-gradient(circle at 75% 85%, rgba(34, 120, 88, 0.28), transparent 52%),
+    linear-gradient(165deg, #0b1915 0%, #09110f 55%, #140d0c 100%);
+  overflow: hidden;
 }
 
-.bg::after {
-  content: "";
+.snow {
   position: absolute;
-  inset: 0;
-  background-image: radial-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 0);
-  background-size: 24px 24px;
+  inset: -20px 0 0 0;
   pointer-events: none;
+  background-image:
+    radial-gradient(2.5px 2.5px at 12% 18%, rgba(255, 255, 255, 0.65), transparent),
+    radial-gradient(3px 3px at 28% 52%, rgba(255, 245, 220, 0.5), transparent),
+    radial-gradient(2px 2px at 46% 24%, rgba(255, 255, 255, 0.55), transparent),
+    radial-gradient(3.5px 3.5px at 64% 72%, rgba(255, 255, 255, 0.45), transparent),
+    radial-gradient(2px 2px at 82% 34%, rgba(255, 240, 205, 0.6), transparent),
+    radial-gradient(2.5px 2.5px at 91% 65%, rgba(255, 255, 255, 0.5), transparent),
+    radial-gradient(2px 2px at 18% 84%, rgba(255, 255, 255, 0.45), transparent),
+    radial-gradient(3px 3px at 54% 88%, rgba(255, 245, 220, 0.5), transparent);
+  background-size: 340px 340px;
+  animation: snowDrift 18s linear infinite;
+}
+
+@keyframes snowDrift {
+  0% { transform: translateY(0px) translateX(0px); }
+  50% { transform: translateY(160px) translateX(14px); }
+  100% { transform: translateY(340px) translateX(0px); }
+}
+
+.garland {
+  position: relative;
+  z-index: 2;
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 0 24px;
+  display: flex;
+  justify-content: space-around;
+  pointer-events: none;
+}
+
+.garland i {
+  width: 8px;
+  height: 11px;
+  border-radius: 50%;
+  display: block;
+  margin-top: -2px;
+  animation: twinkle 2.4s ease-in-out infinite;
+}
+
+.garland i:nth-child(3n+1) { background: #f5be6b; box-shadow: 0 0 10px #f5be6b; animation-delay: 0s; }
+.garland i:nth-child(3n+2) { background: #f87171; box-shadow: 0 0 10px #f87171; animation-delay: 0.8s; }
+.garland i:nth-child(3n)   { background: #6ee7b7; box-shadow: 0 0 10px #6ee7b7; animation-delay: 1.6s; }
+
+@keyframes twinkle {
+  0%, 100% { opacity: 0.45; transform: scale(0.92); }
+  50% { opacity: 1; transform: scale(1.15); }
 }
 
 header {
   position: relative;
   z-index: 2;
-  max-width: 560px;
+  width: 100%;
+  max-width: 720px;
   margin: 0 auto;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 20px 20px 10px;
+  gap: 12px;
+  padding: 14px 20px 8px;
 }
 
 .logo {
@@ -69,19 +118,20 @@ header {
   font-family: 'Playfair Display', serif;
   font-weight: 700;
   font-size: 22px;
-  letter-spacing: 0.4px;
+  letter-spacing: 0.3px;
   color: var(--ink);
 }
 
 .logo-icon {
-  width: 36px;
-  height: 36px;
-  border-radius: 12px;
-  background: linear-gradient(135deg, #e5a967, #9c5d27);
+  width: 38px;
+  height: 38px;
+  border-radius: 13px;
+  background: linear-gradient(135deg, #f7ca7e, #b86d28);
   display: grid;
   place-items: center;
   font-size: 18px;
-  box-shadow: 0 4px 15px rgba(229, 169, 103, 0.3);
+  box-shadow: 0 6px 18px rgba(245, 190, 107, 0.28);
+  flex-shrink: 0;
 }
 
 .lang {
@@ -89,9 +139,10 @@ header {
   gap: 2px;
   padding: 4px;
   border-radius: 14px;
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.1);
   backdrop-filter: blur(12px);
+  flex-shrink: 0;
 }
 
 .lang button {
@@ -117,20 +168,26 @@ main {
   z-index: 1;
   display: flex;
   justify-content: center;
-  padding: 16px 16px 100px;
+  align-items: flex-start;
+  padding: 16px 16px calc(100px + env(safe-area-inset-bottom, 0px));
 }
 
 .panel {
   width: 100%;
-  max-width: 520px;
+  max-width: 540px;
   padding: 32px 28px;
   border-radius: 28px;
   background: var(--card-bg);
-  backdrop-filter: blur(24px) saturate(140%);
-  -webkit-backdrop-filter: blur(24px) saturate(140%);
+  backdrop-filter: blur(24px) saturate(145%);
+  -webkit-backdrop-filter: blur(24px) saturate(145%);
   border: 1px solid var(--card-border);
-  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.08);
-  animation: fadeUp 0.35s ease;
+  box-shadow: 0 28px 60px -15px rgba(0, 0, 0, 0.72), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  animation: fadeUp 0.32s ease;
+  transition: max-width 0.25s ease;
+}
+
+.panel.wide {
+  max-width: 680px;
 }
 
 @keyframes fadeUp {
@@ -139,15 +196,17 @@ main {
 }
 
 .badge {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
   padding: 5px 12px;
   border-radius: 999px;
-  background: rgba(229, 169, 103, 0.14);
+  background: rgba(245, 190, 107, 0.15);
+  border: 1px solid rgba(245, 190, 107, 0.28);
   color: var(--acc);
   font-size: 12px;
   font-weight: 600;
-  letter-spacing: 0.5px;
-  text-transform: uppercase;
+  letter-spacing: 0.4px;
   margin-bottom: 12px;
 }
 
@@ -168,7 +227,7 @@ h2 {
 }
 
 p.sub {
-  margin: 0 0 24px;
+  margin: 0 0 22px;
   color: var(--muted);
   font-size: 15px;
   line-height: 1.5;
@@ -177,20 +236,20 @@ p.sub {
 .steps {
   display: flex;
   gap: 8px;
-  margin-bottom: 26px;
+  margin-bottom: 24px;
 }
 
 .steps i {
   flex: 1;
   height: 4px;
   border-radius: 99px;
-  background: rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.12);
   transition: background 0.3s ease;
 }
 
 .steps i.on {
-  background: var(--acc);
-  box-shadow: 0 0 10px rgba(229, 169, 103, 0.4);
+  background: linear-gradient(90deg, #f7ca7e, #e09643);
+  box-shadow: 0 0 10px rgba(245, 190, 107, 0.4);
 }
 
 .field {
@@ -209,41 +268,50 @@ input, select {
   width: 100%;
   padding: 14px 16px;
   border-radius: 16px;
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  background: rgba(0, 0, 0, 0.35);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  background: rgba(6, 13, 11, 0.5);
   color: var(--ink);
   font-family: inherit;
-  font-size: 15px;
+  font-size: 15.5px;
   outline: none;
   transition: border-color 0.2s, box-shadow 0.2s;
 }
 
 select option {
-  background: #1a110d;
+  background: #0d1916;
   color: var(--ink);
 }
 
-input::placeholder { color: rgba(251, 246, 240, 0.35); }
+input::placeholder { color: rgba(251, 248, 243, 0.36); }
 input:focus, select:focus {
   border-color: var(--acc);
-  box-shadow: 0 0 0 3px rgba(229, 169, 103, 0.15);
+  box-shadow: 0 0 0 3px rgba(245, 190, 107, 0.16);
 }
 
 .opts {
   display: grid;
-  gap: 12px;
+  grid-template-columns: 1fr;
+  gap: 11px;
+}
+
+/* Keng ekranda (kompyuter) menyu kartochkalari 2 ustunda qulay joylashadi */
+@media (min-width: 640px) {
+  .opts.two-col {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
 }
 
 .card-opt {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 14px;
+  gap: 12px;
   width: 100%;
-  padding: 15px 18px;
+  padding: 15px 16px;
   border-radius: 18px;
-  border: 1px solid rgba(255, 255, 255, 0.09);
-  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.035);
   color: var(--ink);
   font-family: inherit;
   text-align: left;
@@ -252,15 +320,15 @@ input:focus, select:focus {
 }
 
 .card-opt:hover {
-  background: rgba(229, 169, 103, 0.1);
-  border-color: rgba(229, 169, 103, 0.45);
+  background: rgba(245, 190, 107, 0.12);
+  border-color: rgba(245, 190, 107, 0.48);
   transform: translateY(-2px);
 }
 
 .card-left {
   display: flex;
   align-items: center;
-  gap: 14px;
+  gap: 12px;
   min-width: 0;
 }
 
@@ -268,7 +336,7 @@ input:focus, select:focus {
   width: 42px;
   height: 42px;
   border-radius: 14px;
-  background: rgba(229, 169, 103, 0.12);
+  background: rgba(245, 190, 107, 0.13);
   display: grid;
   place-items: center;
   font-size: 20px;
@@ -277,31 +345,34 @@ input:focus, select:focus {
 
 .card-title {
   font-weight: 600;
-  font-size: 16px;
+  font-size: 15.5px;
+  line-height: 1.25;
 }
 
 .card-alert {
   margin-top: 4px;
-  font-size: 12.5px;
+  font-size: 12px;
   font-weight: 600;
   color: var(--warn);
+  line-height: 1.3;
 }
 
 .card-price {
   font-weight: 700;
-  font-size: 14px;
+  font-size: 13.5px;
   color: var(--acc);
   white-space: nowrap;
-  background: rgba(229, 169, 103, 0.1);
+  background: rgba(245, 190, 107, 0.12);
   padding: 6px 10px;
   border-radius: 10px;
+  flex-shrink: 0;
 }
 
 .btn {
   font-family: inherit;
   cursor: pointer;
   border-radius: 16px;
-  padding: 16px 20px;
+  padding: 15px 20px;
   font-size: 16px;
   font-weight: 600;
   border: 0;
@@ -310,20 +381,20 @@ input:focus, select:focus {
 }
 
 .btn.pri {
-  background: linear-gradient(135deg, #ecc086, #c8823b);
+  background: linear-gradient(135deg, #f7ca7e, #d48836);
   color: var(--acc-dark);
   margin-top: 16px;
-  box-shadow: 0 10px 25px -5px rgba(229, 169, 103, 0.4);
+  box-shadow: 0 10px 25px -6px rgba(245, 190, 107, 0.38);
 }
 
 .btn.pri:hover {
-  background: linear-gradient(135deg, #f3cca0, #d48e46);
+  background: linear-gradient(135deg, #fad596, #de9442);
   transform: translateY(-1px);
 }
 
 .btn.sec {
-  background: rgba(229, 169, 103, 0.14);
-  border: 1px solid rgba(229, 169, 103, 0.35);
+  background: rgba(245, 190, 107, 0.14);
+  border: 1px solid rgba(245, 190, 107, 0.35);
   color: var(--acc);
   padding: 12px 16px;
   font-size: 14px;
@@ -331,7 +402,7 @@ input:focus, select:focus {
 }
 
 .btn.sec:hover {
-  background: rgba(229, 169, 103, 0.24);
+  background: rgba(245, 190, 107, 0.24);
 }
 
 .btn.ghost {
@@ -347,8 +418,8 @@ input:focus, select:focus {
 .stock-box {
   padding: 16px;
   border-radius: 18px;
-  background: rgba(255, 255, 255, 0.03);
-  border: 1px solid rgba(229, 169, 103, 0.2);
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid rgba(245, 190, 107, 0.22);
   margin-bottom: 18px;
 }
 
@@ -359,8 +430,8 @@ input:focus, select:focus {
   gap: 10px;
   padding: 9px 12px;
   border-radius: 12px;
-  background: rgba(251, 191, 36, 0.08);
-  border: 1px solid rgba(251, 191, 36, 0.22);
+  background: rgba(251, 191, 36, 0.09);
+  border: 1px solid rgba(251, 191, 36, 0.24);
   margin-top: 8px;
   font-size: 13px;
 }
@@ -381,8 +452,8 @@ input:focus, select:focus {
 }
 
 .receipt {
-  background: rgba(0, 0, 0, 0.3);
-  border: 1px dashed rgba(255, 255, 255, 0.18);
+  background: rgba(6, 13, 11, 0.45);
+  border: 1px dashed rgba(245, 190, 107, 0.28);
   border-radius: 20px;
   padding: 18px;
   margin-bottom: 8px;
@@ -410,7 +481,7 @@ input:focus, select:focus {
 .total-row {
   margin-top: 14px;
   padding-top: 14px;
-  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -440,10 +511,10 @@ input:focus, select:focus {
 
 .adminBtn {
   position: fixed;
-  right: 18px;
-  bottom: calc(18px + env(safe-area-inset-bottom, 0px));
+  right: 16px;
+  bottom: calc(16px + env(safe-area-inset-bottom, 0px));
   z-index: 3;
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(245, 190, 107, 0.24);
   color: var(--muted);
   padding: 10px 16px;
   border-radius: 999px;
@@ -451,7 +522,7 @@ input:focus, select:focus {
   font-size: 13px;
   font-weight: 600;
   cursor: pointer;
-  background: rgba(20, 14, 11, 0.8);
+  background: rgba(10, 20, 17, 0.85);
   backdrop-filter: blur(16px);
   transition: all 0.2s;
 }
@@ -472,7 +543,7 @@ input:focus, select:focus {
   padding: 12px 8px;
   border-radius: 16px;
   background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.08);
   text-align: center;
 }
 
@@ -494,8 +565,8 @@ input:focus, select:focus {
   align-items: center;
   padding: 12px 16px;
   border-radius: 14px;
-  background: rgba(229, 169, 103, 0.09);
-  border: 1px solid rgba(229, 169, 103, 0.2);
+  background: rgba(245, 190, 107, 0.1);
+  border: 1px solid rgba(245, 190, 107, 0.22);
   margin-bottom: 14px;
   font-size: 14px;
 }
@@ -547,7 +618,7 @@ input:focus, select:focus {
 
 .ord.done {
   opacity: 0.58;
-  border-color: rgba(110, 231, 183, 0.2);
+  border-color: rgba(110, 231, 183, 0.22);
 }
 
 .ord h3 {
@@ -602,8 +673,8 @@ input:focus, select:focus {
   width: 100%;
   padding: 10px;
   border-radius: 12px;
-  border: 1px solid rgba(252, 165, 165, 0.22);
-  background: rgba(252, 165, 165, 0.08);
+  border: 1px solid rgba(252, 165, 165, 0.24);
+  background: rgba(252, 165, 165, 0.09);
   color: var(--danger);
   font-family: inherit;
   font-size: 13px;
@@ -616,19 +687,30 @@ input:focus, select:focus {
 .err { color: var(--danger); font-size: 13.5px; margin: 10px 0 0; min-height: 1.2em; }
 .list { max-height: 42vh; overflow-y: auto; padding-right: 4px; }
 .list::-webkit-scrollbar { width: 4px; }
-.list::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.15); border-radius: 4px; }
+.list::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.16); border-radius: 4px; }
 
 @media (max-width: 480px) {
-  .panel { padding: 24px 20px; border-radius: 24px; }
-  h1 { font-size: 26px; }
+  header { padding: 12px 14px 6px; }
+  .logo { font-size: 19px; }
+  .logo-icon { width: 34px; height: 34px; font-size: 16px; }
+  .lang button { padding: 5px 9px; font-size: 12px; }
+  .panel { padding: 22px 18px; border-radius: 22px; }
+  h1 { font-size: 25px; }
+  .card-opt { padding: 13px 14px; }
+  .card-title { font-size: 14.5px; }
+  .card-price { font-size: 12.5px; padding: 5px 8px; }
+  .btn { padding: 14px 16px; font-size: 15px; }
 }
 </style>
 </head>
 <body>
-<div class="bg"></div>
+<div class="bg"><div class="snow"></div></div>
+<div class="garland" aria-hidden="true">
+  <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+</div>
 <header>
   <div class="logo">
-    <div class="logo-icon">☕</div>
+    <div class="logo-icon">🎄</div>
     <span>Gulzor Coffee</span>
   </div>
   <div class="lang" id="lang"></div>
@@ -643,7 +725,7 @@ var MENU = {
   cappuccino: { ico: "🤎", price: 15000 },
   latte:      { ico: "🥛", price: 18000 },
   flat_white: { ico: "🥃", price: 14000 },
-  nesquik:    { ico: "☕", price: 6000 }
+  nesquik:    { ico: "🎄", price: 6000 }
 };
 
 var SIZES = [
@@ -661,9 +743,9 @@ var TOPS = {
 
 var T = {
   en: {
-    badge: "Express Order",
+    badge: "❄️ New Year Order",
     sub: "Enter your name and address or house number to start.",
-    nameQ: "Welcome to Gulzor",
+    nameQ: "Happy New Year!",
     nameLbl: "Your name",
     ph: "Your name",
     addrLbl: "Address / House number",
@@ -734,9 +816,9 @@ var T = {
     }
   },
   ru: {
-    badge: "Быстрый заказ",
+    badge: "❄️ Новогодний заказ",
     sub: "Укажите имя и адрес или номер дома.",
-    nameQ: "Добро пожаловать",
+    nameQ: "С Новым годом!",
     nameLbl: "Ваше имя",
     ph: "Ваше имя",
     addrLbl: "Адрес / Номер дома",
@@ -807,9 +889,9 @@ var T = {
     }
   },
   uz: {
-    badge: "Tezkor buyurtma",
+    badge: "❄️ Yangi yil buyurtmasi",
     sub: "Ismingizni va manzil yoki uy raqamini kiriting.",
-    nameQ: "Xush kelibsiz!",
+    nameQ: "Yangi yilingiz bilan!",
     nameLbl: "Ismingiz",
     ph: "Ismingizni kiriting",
     addrLbl: "Manzil / Uy raqami",
@@ -1088,6 +1170,8 @@ function steps(n) {
 
 function render() {
   var a = $("app"); a.textContent = ""; var t = L();
+  a.className = (mode === "admin" || step === 1 || step === 3) ? "panel wide" : "panel";
+
   if (mode === "login") return renderLogin(a);
   if (mode === "admin") return renderAdmin(a);
 
@@ -1124,7 +1208,7 @@ function render() {
   } else if (step === 1) {
     a.appendChild(h("h1", "", t.coffeeQ));
     a.appendChild(h("p", "sub", "👋 " + o.name));
-    var g = h("div", "opts");
+    var g = h("div", "opts two-col");
     Object.keys(MENU).forEach(function(k) {
       g.appendChild(makeCard(MENU[k].ico, t.c[k], drinkNotes[k] || "", fmtPrice(MENU[k].price), function() {
         o.coffee = k;
@@ -1153,7 +1237,7 @@ function render() {
   } else if (step === 3 && hasTops()) {
     a.appendChild(h("h1", "", t.topQ));
     a.appendChild(h("p", "sub", t.c[o.coffee] + " · " + SIZES[o.sizeIdx].id));
-    var g3 = h("div", "opts");
+    var g3 = h("div", "opts two-col");
     Object.keys(TOPS).forEach(function(k) {
       var pTxt = TOPS[k].price === 0 ? "0 " + t.cur : "+" + fmtPrice(TOPS[k].price);
       g3.appendChild(makeCard(TOPS[k].ico, t.t[k], "", pTxt, function() {
@@ -1208,6 +1292,7 @@ function render() {
 
   if (step === 5) {
     a.textContent = "";
+    a.className = "panel";
     var sb = h("div", "success-box");
     sb.appendChild(h("div", "check-circle", "✓"));
     sb.appendChild(h("h1", "", t.thanks));
@@ -1245,7 +1330,7 @@ function fmtTime(ts) {
 function renderAdmin(a) {
   var t = L();
   a.appendChild(h("h1", "", t.panel));
-  a.appendChild(h("p", "sub", "Gulzor Coffee"));
+  a.appendChild(h("p", "sub", "Gulzor Coffee 🎄"));
 
   var sb = h("div", "stock-box");
   sb.appendChild(h("div", "card-title", "⚠️ " + t.stockTitle));
