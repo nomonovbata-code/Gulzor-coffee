@@ -33,7 +33,6 @@ html, body {
   overflow-x: hidden;
 }
 
-/* Yangi yil foni: chuqur qishki archa o'rmoni, oltin chiroqchalar va qor */
 .bg {
   position: fixed;
   inset: 0;
@@ -294,7 +293,6 @@ input:focus, select:focus {
   gap: 11px;
 }
 
-/* Keng ekranda (kompyuter) menyu kartochkalari 2 ustunda qulay joylashadi */
 @media (min-width: 640px) {
   .opts.two-col {
     grid-template-columns: repeat(2, 1fr);
@@ -730,14 +728,13 @@ var MENU = {
 
 var SIZES = [
   { id: "S (250 ml)", add: 0 },
-  { id: "M (350 ml)", add: 4000 },
-  { id: "L (450 ml)", add: 8000 }
+  { id: "M (350 ml)", add: 3000 },
+  { id: "L (450 ml)", add: 6000 }
 ];
 
 var TOPS = {
   none:     { ico: "🚫", price: 0 },
   cinnamon: { ico: "🌿", price: 2000 },
-  vanilla:  { ico: "🌼", price: 4000 },
   caramel:  { ico: "🍯", price: 4000 }
 };
 
@@ -811,7 +808,6 @@ var T = {
     t: {
       none:     "No extras",
       cinnamon: "Cinnamon",
-      vanilla:  "Vanilla syrup",
       caramel:  "Caramel"
     }
   },
@@ -884,7 +880,6 @@ var T = {
     t: {
       none:     "Без добавок",
       cinnamon: "Корица",
-      vanilla:  "Ванильный сироп",
       caramel:  "Карамель"
     }
   },
@@ -957,7 +952,6 @@ var T = {
     t: {
       none:     "Qo‘shimchasiz",
       cinnamon: "Dolchin",
-      vanilla:  "Vanil siropi",
       caramel:  "Karamel"
     }
   }
