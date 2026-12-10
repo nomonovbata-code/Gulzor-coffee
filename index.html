@@ -347,6 +347,13 @@ input:focus, select:focus {
   line-height: 1.25;
 }
 
+.card-sub {
+  margin-top: 2px;
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.25;
+}
+
 .card-alert {
   margin-top: 4px;
   font-size: 12px;
@@ -718,12 +725,14 @@ input:focus, select:focus {
 
 <script>
 var MENU = {
-  espresso:   { ico: "☕", price: 10000 },
-  americano:  { ico: "🥃", price: 12000 },
-  cappuccino: { ico: "🤎", price: 13000 },
-  latte:      { ico: "🥛", price: 14000 },
-  flat_white: { ico: "🥃", price: 14000 },
-  nesquik:    { ico: "🎄", price: 6000 }
+  espresso:         { ico: "☕", price: 10000 },
+  americano:        { ico: "🥃", price: 12000 },
+  cappuccino:       { ico: "🤎", price: 13000 },
+  latte:            { ico: "🥛", price: 14000 },
+  flat_white:       { ico: "🥃", price: 14000 },
+  double_cappuccino:{ ico: "☕", price: 17000 },
+  double_latte:     { ico: "✨", price: 18000 },
+  nesquik:          { ico: "🎄", price: 6000 }
 };
 
 var SIZES = [
@@ -801,12 +810,17 @@ var T = {
     local: "Offline mode: orders saved locally.",
     cur: "UZS",
     c: {
-      espresso:   "Espresso",
-      americano:  "Americano",
-      cappuccino: "Cappuccino",
-      latte:      "Latte",
-      flat_white: "Flat White",
-      nesquik:    "Nesquik"
+      espresso:         "Espresso",
+      americano:        "Americano",
+      cappuccino:       "Cappuccino",
+      latte:            "Latte",
+      flat_white:       "Flat White",
+      double_cappuccino:"Double Cappuccino",
+      double_latte:     "Double Latte",
+      nesquik:          "Nesquik"
+    },
+    d: {
+      double_latte:     "Latte with 2 espresso shots"
     },
     t: {
       none:         "No extras",
@@ -876,12 +890,17 @@ var T = {
     local: "Локальный режим: заказы только в этом браузере.",
     cur: "сум",
     c: {
-      espresso:   "Эспрессо",
-      americano:  "Американо",
-      cappuccino: "Капучино",
-      latte:      "Латте",
-      flat_white: "Флэт Уайт",
-      nesquik:    "Несквик"
+      espresso:         "Эспрессо",
+      americano:        "Американо",
+      cappuccino:       "Капучино",
+      latte:            "Латте",
+      flat_white:       "Флэт Уайт",
+      double_cappuccino:"Двойной капучино",
+      double_latte:     "Двойной латте",
+      nesquik:          "Несквик"
+    },
+    d: {
+      double_latte:     "Латте с 2 порциями эспрессо"
     },
     t: {
       none:         "Без добавок",
@@ -951,12 +970,17 @@ var T = {
     local: "Oflayn rejim: buyurtmalar faqat shu brauzerda saqlanadi.",
     cur: "so‘m",
     c: {
-      espresso:   "Espresso",
-      americano:  "Amerikano",
-      cappuccino: "Kapuchino",
-      latte:      "Latte",
-      flat_white: "Flat White",
-      nesquik:    "Nesquik"
+      espresso:         "Espresso",
+      americano:        "Amerikano",
+      cappuccino:       "Kapuchino",
+      latte:            "Latte",
+      flat_white:       "Flat White",
+      double_cappuccino:"Double Kapuchino",
+      double_latte:     "Double Latte",
+      nesquik:          "Nesquik"
+    },
+    d: {
+      double_latte:     "2 porsiya espresso bilan Latte"
     },
     t: {
       none:         "Qo‘shimchasiz",
@@ -1023,12 +1047,13 @@ function btn(txt, cls, fn) {
   return b;
 }
 
-function makeCard(ico, title, alertText, priceText, fn) {
+function makeCard(ico, title, subText, alertText, priceText, fn) {
   var b = h("button", "card-opt");
   var left = h("div", "card-left");
   left.appendChild(h("div", "card-ico", ico));
   var col = h("div");
   col.appendChild(h("div", "card-title", title));
+  if (subText) col.appendChild(h("div", "card-sub", subText));
   if (alertText) col.appendChild(h("div", "card-alert", "⚠️ " + alertText));
   left.appendChild(col);
   b.appendChild(left);
@@ -1216,7 +1241,8 @@ function render() {
     a.appendChild(h("p", "sub", "👋 " + o.name));
     var g = h("div", "opts two-col");
     Object.keys(MENU).forEach(function(k) {
-      g.appendChild(makeCard(MENU[k].ico, t.c[k], drinkNotes[k] || "", fmtPrice(MENU[k].price), function() {
+      var dText = (t.d && t.d[k]) ? t.d[k] : "";
+      g.appendChild(makeCard(MENU[k].ico, t.c[k], dText, drinkNotes[k] || "", fmtPrice(MENU[k].price), function() {
         o.coffee = k;
         o.top = "none";
         step = 2;
@@ -1232,7 +1258,7 @@ function render() {
     SIZES.forEach(function(s, idx) {
       var pTxt = "+" + fmtPrice(s.add);
       var icos = ["🥤", "☕", "🧋"];
-      g2.appendChild(makeCard(icos[idx], s.id, "", pTxt, function() {
+      g2.appendChild(makeCard(icos[idx], s.id, "", "", pTxt, function() {
         o.sizeIdx = idx;
         step = hasTops() ? 3 : 4;
         render();
@@ -1246,7 +1272,7 @@ function render() {
     var g3 = h("div", "opts two-col");
     Object.keys(TOPS).forEach(function(k) {
       var pTxt = TOPS[k].price === 0 ? "0 " + t.cur : "+" + fmtPrice(TOPS[k].price);
-      g3.appendChild(makeCard(TOPS[k].ico, t.t[k], "", pTxt, function() {
+      g3.appendChild(makeCard(TOPS[k].ico, t.t[k], "", "", pTxt, function() {
         o.top = k; step = 4; render();
       }));
     });
