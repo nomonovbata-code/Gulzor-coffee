@@ -461,7 +461,7 @@ input:focus, select:focus {
   border: 1px dashed rgba(245, 190, 107, 0.28);
   border-radius: 20px;
   padding: 18px;
-  margin-bottom: 8px;
+  margin-bottom: 12px;
 }
 
 .sum {
@@ -475,13 +475,13 @@ input:focus, select:focus {
 .sum li {
   display: flex;
   justify-content: space-between;
-  align-items: center;
+  align-items: flex-start;
   gap: 12px;
   font-size: 15px;
 }
 
-.sum span { color: var(--muted); }
-.sum b { font-weight: 600; text-align: right; }
+.sum span { color: var(--muted); flex-shrink: 0; }
+.sum b { font-weight: 600; text-align: right; word-break: break-word; }
 
 .total-row {
   margin-top: 14px;
@@ -494,6 +494,11 @@ input:focus, select:focus {
 }
 
 .total-row b { color: var(--acc); font-size: 20px; }
+
+.comment-box {
+  margin-top: 8px;
+  margin-bottom: 4px;
+}
 
 .success-box {
   text-align: center;
@@ -643,7 +648,14 @@ input:focus, select:focus {
 .ord-addr {
   font-size: 13px;
   color: var(--acc);
+  margin-bottom: 4px;
+}
+
+.ord-note {
+  font-size: 13px;
+  color: var(--ok);
   margin-bottom: 6px;
+  word-break: break-word;
 }
 
 .ord small {
@@ -773,6 +785,9 @@ var T = {
     size: "Size",
     top: "Extra",
     noTops: "No extras available",
+    commentLbl: "Comment (optional)",
+    commentPh: "e.g. add sugar 2x, less ice...",
+    commentReceiptLbl: "Comment",
     pay: "Payment",
     totalSum: "Total",
     cash: "Cash",
@@ -854,6 +869,9 @@ var T = {
     size: "Размер",
     top: "Добавка",
     noTops: "Без добавок",
+    commentLbl: "Комментарий (необязательно)",
+    commentPh: "Например: добавьте сахар 2x...",
+    commentReceiptLbl: "Комментарий",
     pay: "Оплата",
     totalSum: "Итого",
     cash: "Наличными",
@@ -935,6 +953,9 @@ var T = {
     size: "Hajm",
     top: "Qo‘shimcha",
     noTops: "Qo‘shimchalarsiz",
+    commentLbl: "Izoh (ixtiyoriy)",
+    commentPh: "Masalan: shakar 2x qo‘shing...",
+    commentReceiptLbl: "Izoh",
     pay: "To‘lov",
     totalSum: "Jami summa",
     cash: "Naqd pul",
@@ -1000,7 +1021,7 @@ var T = {
 var CODE = "08012016 Islom";
 var DB_URL = "https://gulzor-coffe-default-rtdb.firebaseio.com";
 var lang = "uz", step = 0, mode = "shop";
-var o = { name: "", address: "", coffee: "", sizeIdx: 0, top: "none" };
+var o = { name: "", address: "", coffee: "", sizeIdx: 0, top: "none", comment: "" };
 var orders = [], drinkNotes = {}, pollTimer = null, unsub = null, adminNote = "";
 var adminFilter = "all", adminSearch = "", knownOrderIds = null;
 var selectedNoteDrink = "espresso", noteDraft = "";
@@ -1289,14 +1310,19 @@ function render() {
     var ul = h("ul", "sum");
     var totalVal = calcTotal();
     var topLabel = (hasTops() && TOPS[o.top] && t.t && t.t[o.top]) ? t.t[o.top] : t.noTops;
-    [
+    var rows = [
       [t.name, o.name],
       [t.addr, o.address || t.noAddr],
       [t.coffee, t.c[o.coffee]],
       [t.size, SIZES[o.sizeIdx].id],
-      [t.top, topLabel],
-      [t.pay, "💵 " + t.cash]
-    ].forEach(function(r) {
+      [t.top, topLabel]
+    ];
+    if (o.comment && o.comment.trim()) {
+      rows.push([t.commentReceiptLbl, "💬 " + o.comment.trim()]);
+    }
+    rows.push([t.pay, "💵 " + t.cash]);
+
+    rows.forEach(function(r) {
       var li = h("li");
       li.appendChild(h("span", "", r[0]));
       li.appendChild(h("b", "", r[1]));
@@ -1309,7 +1335,36 @@ function render() {
     box.appendChild(tr);
     a.appendChild(box);
 
+    var fCom = h("div", "field comment-box");
+    fCom.appendChild(h("label", "", t.commentLbl));
+    var iCom = h("input");
+    iCom.placeholder = t.commentPh;
+    iCom.value = o.comment || "";
+    iCom.maxLength = 160;
+    iCom.oninput = function() {
+      o.comment = iCom.value;
+      var cRow = box.querySelector("[data-comment-row='1']");
+      var trimmed = o.comment.trim();
+      if (trimmed) {
+        if (!cRow) {
+          cRow = h("li");
+          cRow.setAttribute("data-comment-row", "1");
+          cRow.appendChild(h("span", "", t.commentReceiptLbl));
+          cRow.appendChild(h("b", "", "💬 " + trimmed));
+          ul.insertBefore(cRow, ul.lastChild);
+        } else {
+          cRow.lastChild.textContent = "💬 " + trimmed;
+        }
+      } else if (cRow) {
+        cRow.remove();
+      }
+    };
+    fCom.appendChild(iCom);
+    a.appendChild(fCom);
+
     a.appendChild(btn(t.place, "btn pri", function() {
+      var cleanComment = (iCom.value || "").trim();
+      o.comment = cleanComment;
       saveOrder({
         id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
         name: o.name,
@@ -1317,6 +1372,7 @@ function render() {
         coffee: o.coffee,
         size: SIZES[o.sizeIdx].id,
         top: o.top || "none",
+        comment: cleanComment,
         total: totalVal,
         status: "new",
         ts: Date.now()
@@ -1334,7 +1390,7 @@ function render() {
     sb.appendChild(h("h1", "", t.thanks));
     sb.appendChild(h("p", "sub", t.thx2));
     sb.appendChild(btn(t.again, "btn pri", function() {
-      o = { name: o.name, address: o.address, coffee: "", sizeIdx: 0, top: "none" };
+      o = { name: o.name, address: o.address, coffee: "", sizeIdx: 0, top: "none", comment: "" };
       step = 1; render();
     }));
     a.appendChild(sb);
@@ -1463,7 +1519,7 @@ function renderAdmin(a) {
     if (adminFilter === "new" && x.status === "done") return false;
     if (adminFilter === "done" && x.status !== "done") return false;
     if (!q) return true;
-    var hay = ((x.name || "") + " " + (x.address || "") + " " + (t.c[x.coffee] || x.coffee)).toLowerCase();
+    var hay = ((x.name || "") + " " + (x.address || "") + " " + (x.comment || "") + " " + (t.c[x.coffee] || x.coffee)).toLowerCase();
     return hay.indexOf(q) !== -1;
   });
 
@@ -1481,6 +1537,9 @@ function renderAdmin(a) {
     c.appendChild(h("div", "ord-details", cName + " · " + x.size + tName));
     if (x.address) {
       c.appendChild(h("div", "ord-addr", "📍 " + x.address));
+    }
+    if (x.comment) {
+      c.appendChild(h("div", "ord-note", "💬 " + x.comment));
     }
     var priceInfo = x.total ? (" · " + fmtPrice(x.total)) : "";
     c.appendChild(h("small", "", "💵 " + t.cash + priceInfo));
